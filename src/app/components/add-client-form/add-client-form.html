@@ -1,0 +1,44 @@
+<form class="client-form" (ngSubmit)="onSubmit()">
+  <h2>Add new client</h2>
+
+  <div class="form-field">
+    <label for="name">Client name</label>
+    <input id="name" [field]="clientForm.name">
+    @if (clientForm.name().touched() && clientForm.name().errors().length > 0) {
+      <div class="error-messages">
+        @for (errorKey of clientForm.name().errors(); track errorKey.kind) {
+          <p class="error-message">{{ errorKey.message }}</p>
+        }
+      </div>
+    }
+  </div>
+
+  <br>
+
+  <div class="form-field">
+    <label for="industry">Industry</label>
+    <input id="industry" [field]="clientForm.industry">
+    @if (clientForm.industry().touched() && clientForm.industry().errors().length > 0) {
+      <div class="error-messages">
+        @for (errorKey of clientForm.industry().errors(); track errorKey.kind) {
+          <p class="error-message">{{ errorKey.message }}</p>
+        }
+      </div>
+    }
+  </div>
+
+  <br>
+
+  <div class="form-field">
+    <label for="status">Status</label>
+    <select id="status" [field]="clientForm.status">
+      @for (status of clientStatuses; track $index) {
+        <option [value]="status">{{ status }}</option>
+      }
+    </select>
+  </div>
+  <br>
+  <button [disabled]="clientForm().invalid() || clientForm().submitting()">Add Client</button>
+
+  <p>{{ clientForm().value() | json }}</p>
+</form>

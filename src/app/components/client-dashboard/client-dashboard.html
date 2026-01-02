@@ -1,0 +1,59 @@
+<yves-add-client-form />
+
+<div class="dashboard">
+  <h1>CRM Client Dashboard</h1>
+
+  <div class="search-bar">
+    <!-- <input placeholder="Search clients by name" #searchInput (input)="onSearch(searchInput.value)" /> -->
+    <input placeholder="Search clients by name" [formControl]="searchInput" />
+  </div>
+
+  <!-- type ResourceStatus = 'idle' | 'error' | 'loading' | 'reloading' | 'resolved' | 'local'; -->
+  @switch (clientsResourceStore.status()) {
+    @case ('loading') {
+      <div class="state-message-loading">
+        <p>Loading clients, please wait...</p>
+      </div>
+    }
+
+    @case ('reloading') {
+      <div class="state-message-reloading">
+        <p>Reloading clients, please wait...</p>
+      </div>
+    }
+
+    @case ('error') {
+      <div class="state-message-error">
+        <p>Sorry, there was an error fetching the client list.</p>
+        {{ clientsResourceStore.error() | json }}
+      </div>
+    }
+
+    @case ('resolved') {
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Industry</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (clients().length === 0) {
+            <tr>
+              <td colspan="3">No clients found.</td>
+            </tr>
+          } @else {
+            @for (client of clients(); track client.id) {
+              <tr>
+                <td>{{ client.name }}</td>
+                <td>{{ client.industry }}</td>
+                <td>{{ client.status }}</td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    }
+  }
+</div>

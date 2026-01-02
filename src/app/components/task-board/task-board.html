@@ -1,0 +1,59 @@
+<div class="board">
+  <header class="board-header">
+    <h1>{{ boardName() }} - {{ hourlyUpdate() }}</h1>
+
+    <div class="add-task-form">
+      <input
+        #taskTitleInput
+        placeholder="New task title"
+        (keyup.enter)="addTask(taskTitleInput)">
+
+        <button (click)="addTask(taskTitleInput)">Add task</button>
+    </div>
+  </header>
+
+  <main class="board-wrapper">
+    @for (column of boardColumns(); track column) {
+      <section class="board-column">
+        <h2 class="column-title">
+          @switch (column) { 
+            @case ('To Do') {
+              📝 {{ column }} ({{ remainingTasks() }} remaining)
+            }
+            @case ('In Progress') {
+              🚧 {{ column }} ({{ inProgress() }} in progress)
+            }
+            @case ('Done') {
+              ✅ {{ column }} ({{ completedTasks() }} completed)
+            }
+          }
+        </h2>
+        <div class="column-tasks">
+          @for (task of tasks() | filterTaskByStatus: column; track task.id) {
+            <div
+              class="task-card"
+              [ngClass]="{
+                'task-todo': task.status === 'To Do',
+                'task-in-progress': task.status === 'In Progress',
+                'task-done': task.status === 'Done'
+              }">
+              <p>{{ task.title }}</p>
+  
+              <div class="task-actions">
+                @if (task.status !== 'Done' && task.status !== 'In Progress') {
+                  <button (click)="updateTaskStatus(task.id, 'In Progress')">➡</button>
+                }
+
+                @if (task.status !== 'Done' && task.status !== 'To Do') {
+                  <button (click)="updateTaskStatus(task.id, 'Done')">✔</button>
+                }
+
+                <button (click)="deleteTask(task.id)">✗</button>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+    }
+  </main>
+</div>

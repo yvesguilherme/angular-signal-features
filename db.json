@@ -1,0 +1,40 @@
+{
+  "clients": [
+    {
+      "id": "1",
+      "name": "Innovate Solutions Inc.",
+      "industry": "Technology",
+      "status": "Active"
+    },
+    {
+      "id": "2",
+      "name": "Apex Global Logistics",
+      "industry": "Shipping",
+      "status": "Active"
+    },
+    {
+      "id": "3",
+      "name": "Quantum Financial Group",
+      "industry": "Finance",
+      "status": "Inactive"
+    },
+    {
+      "id": "4",
+      "name": "Starlight Creative Studios",
+      "industry": "Media",
+      "status": "Active"
+    },
+    {
+      "id": "5",
+      "name": "GreenLeaf Organics",
+      "industry": "Retail",
+      "status": "Prospect"
+    },
+    {
+      "id": "b092",
+      "name": "Itambé",
+      "industry": "Food",
+      "status": "Prospect"
+    }
+  ]
+}
