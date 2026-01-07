@@ -1,0 +1,23 @@
+:host {
+  .client-form {
+    display: grid;
+    gap: 14px;
+    max-width: 980px;
+  }
+
+  .form-field {
+    width: 100%;
+    & label {
+      font-weight: 600;
+      margin-right: 1rem;
+    }
+
+    & input,
+    & select,
+    & textarea {
+      width: 100%;
+      padding: .5rem;
+      box-sizing: border-box;
+    }
+  }
+}

@@ -1,0 +1,18 @@
+<fieldset style="border: 1px solid #ddd; padding: 12px; border-radius: 8px;">
+  <legend style="padding: 0 6px;">{{ title() }}</legend>
+
+  <div style="display:grid; grid-template-columns: repeat(3, minmax(220px, 1fr)); gap: 10px;">
+    <label>Contact name <input [field]="group()!.contactName" /></label>
+    <label>ZIP <input [field]="group()!.zip" /></label>
+
+    <label style="grid-column: span 2;">Street <input [field]="group()!.street" /></label>
+    <label>Number <input [field]="group()!.number" /></label>
+
+    <label style="grid-column: span 2;">Complement <input [field]="group()!.complement" /></label>
+    <label>Neighborhood <input [field]="group()!.neighborhood" /></label>
+
+    <label>City <input [field]="group()!.city" /></label>
+    <label>State <input [field]="group()!.state" /></label>
+    <label>Country <input [field]="group()!.country" /></label>
+  </div>
+</fieldset>

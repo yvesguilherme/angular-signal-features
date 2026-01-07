@@ -4,12 +4,7 @@ import { rxResource } from '@angular/core/rxjs-interop';
 
 import { firstValueFrom, Observable, retry } from 'rxjs';
 
-export interface IClient {
-  id?: number;
-  name: string;
-  industry: string;
-  status: 'Active' | 'Inactive' | 'Prospect';
-}
+import { IClient } from '../components/models/client/client.model';
 
 @Injectable({
   providedIn: 'root',
@@ -17,9 +12,7 @@ export interface IClient {
 export class Client {
   private readonly httpClient = inject(HttpClient);
   private readonly apiUrl = `http://localhost:3000/clients`;
-  private readonly _clients = signal<IClient[]>([]);
 
-  readonly clients = this._clients.asReadonly();
   readonly searchQuery = signal<string>('');
   // store-based method
   readonly clientsResource = rxResource({
@@ -31,12 +24,7 @@ export class Client {
     },
     defaultValue: [],
   });
-
-  constructor() {
-    effect(() => {
-      this._clients.set(this.clientsResource.value());
-    });
-  }
+  readonly clients = this.clientsResource.value;
 
   // Observable-based method
   getClients(param: Signal<string>): ResourceRef<IClient[]> {
@@ -58,7 +46,7 @@ export class Client {
         .pipe(retry(3))
     );
 
-    this._clients.update(clients => [...clients, created]);
+    this.clientsResource.reload();
     return created;
   }
 }
